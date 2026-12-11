@@ -6,7 +6,8 @@ import type { Profile } from "./types";
 
 export const tr: Profile = {
   hero: {
-    availability: "Senior AI & Full Stack Engineer rollerine açığım",
+    // The English title is pre-uppercased so the Turkish uppercase transform keeps its dotless I.
+    availability: "SENIOR AI & FULL STACK ENGINEER rollerine açığım",
     statement: ["Yapay zekâ ürünlerini", "ve onları taşıyan tüm yazılımı geliştiriyorum."],
     intro:
       "8+ yıllık deneyime sahip, bunun 6 yılını TypeScript ile geçirmiş kıdemli bir yazılım mühendisi ve teknik liderim. Kalıcı bağlam, RAG ve streaming içeren OpenAI ve Anthropic özelliklerini üretime aldım; kendi yapay zekâ ürünlerimi de modelden arayüze kadar uçtan uca geliştirip işletiyorum.",

@@ -19,7 +19,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </span>
         <span className="wordmark-copy">
           <strong>{PERSON.name}</strong>
-          <small>{t.wordmarkRole}</small>
+          <small lang="en">{t.wordmarkRole}</small>
         </span>
       </Link>
 

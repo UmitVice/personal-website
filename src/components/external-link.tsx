@@ -12,13 +12,15 @@ interface ExternalLinkProps {
   context?: string;
   /** Marks profile links (LinkedIn, GitHub) as belonging to the site owner. */
   me?: boolean;
+  /** Language of the link text when it differs from the page, e.g. brand names. */
+  lang?: string;
 }
 
 /** Link that opens in a new tab, with an icon and screen-reader hint. */
-export function ExternalLink({ href, children, locale, className, context, me = false }: ExternalLinkProps) {
+export function ExternalLink({ href, children, locale, className, context, me = false, lang }: ExternalLinkProps) {
   return (
     <a className={className} href={href} target="_blank" rel={me ? "me noopener" : "noopener"}>
-      {children}
+      {lang ? <span lang={lang}>{children}</span> : children}
       <ArrowUpRight aria-hidden="true" />
       <span className="sr-only">
         {context ? `: ${context}` : ""} {getDictionary(locale).layout.newTab}

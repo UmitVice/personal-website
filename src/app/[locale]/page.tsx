@@ -81,10 +81,10 @@ export default async function HomePage({ params }: HomePageProps) {
             <a className="button button-ghost" href={MAILTO}>
               {t.emailMe} <ArrowUpRight aria-hidden="true" />
             </a>
-            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.github} locale={locale} me>
+            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.github} locale={locale} lang="en" me>
               GitHub
             </ExternalLink>
-            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.linkedin} locale={locale} me>
+            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.linkedin} locale={locale} lang="en" me>
               LinkedIn
             </ExternalLink>
           </div>
@@ -231,7 +231,9 @@ export default async function HomePage({ params }: HomePageProps) {
                 </a>
               </div>
               <div className="role-body">
-                <p className="role-company">{role.company}</p>
+                <p className="role-company" lang="en">
+                  {role.company}
+                </p>
                 <h3>{role.title}</h3>
                 <p>{role.summary}</p>
               </div>

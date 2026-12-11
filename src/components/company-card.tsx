@@ -23,7 +23,7 @@ export function CompanyCard({ locale, project, index, total }: CompanyCardProps)
       aria-label={format(t.position, { index: index + 1, count: total, name: `${project.company}, ${project.name}` })}
     >
       <p className="card-meta">
-        <span>{project.company}</span>
+        <span lang="en">{project.company}</span>
         <span>{project.period}</span>
       </p>
       <h3 className="card-title">{project.name}</h3>

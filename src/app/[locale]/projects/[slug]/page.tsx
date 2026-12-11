@@ -73,7 +73,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <li>
                 <Link href={workHref}>{t.work}</Link>
               </li>
-              <li aria-current="page">{product.name}</li>
+              <li aria-current="page" lang="en">
+                {product.name}
+              </li>
             </ol>
           </nav>
 
