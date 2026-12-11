@@ -16,5 +16,14 @@
     { "pattern": "umitvice.com", "custom_domain": true }
   ],
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "env": {
+    // Staging: same build and Worker code on workers.dev only (`yarn deploy:dev`).
+    "dev": {
+      "name": "umitvice-dev",
+      "routes": [],
+      "workers_dev": true,
+      "preview_urls": false
+    }
+  }
 }

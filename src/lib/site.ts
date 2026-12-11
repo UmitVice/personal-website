@@ -6,17 +6,18 @@
 export const SITE_URL = "https://www.umitvice.com";
 
 /** Date of the last meaningful content update (sitemap and ProfilePage dateModified). */
-export const SITE_UPDATED = "2026-10-23";
+export const SITE_UPDATED = "2026-12-11";
 
 export const PERSON = {
   name: "Umithan Vice",
   /** Short form of the name, kept for search and structured data only. */
   alternateName: "Umit Vice",
+  /** Native Turkish spelling, for structured data. */
+  nativeName: "Ümithan Viçe",
   givenName: "Umithan",
   familyName: "Vice",
   jobTitle: "Senior AI & Full Stack Engineer",
   email: "umitvice@gmail.com",
-  location: "Istanbul, Türkiye",
   photo: "/Umit_Vice_Profile_Photo.jpg",
 } as const;
 

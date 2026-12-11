@@ -1,26 +1,12 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { baseMetadata } from "@/lib/seo";
+import type { Viewport } from "next";
 import "./globals.css";
+import "./rail.css";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  preload: true,
-});
-
-export const metadata: Metadata = baseMetadata;
-
+/**
+ * Pass-through root layout. The document shell (<html lang>, header, footer)
+ * lives in [locale]/layout.tsx so every page gets the right language;
+ * not-found.tsx renders its own shell for unmatched URLs.
+ */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -28,23 +14,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
-      <body suppressHydrationWarning>
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
-      </body>
-    </html>
-  );
+  return children;
 }

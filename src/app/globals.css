@@ -344,6 +344,56 @@ main:focus {
   color: var(--ink);
 }
 
+.header-end {
+  align-items: center;
+  display: flex;
+  gap: clamp(12px, 1.6vw, 20px);
+  justify-self: end;
+}
+
+/* TR | EN, top right. The active language is plain text weight 800. */
+.language-switcher {
+  align-items: center;
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.language-switcher a {
+  align-items: center;
+  color: var(--muted);
+  display: inline-flex;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 36px;
+  padding: 0 6px;
+  transition: color 180ms ease;
+}
+
+.language-switcher a + a::before {
+  background: var(--line);
+  content: "";
+  height: 14px;
+  margin-right: 12px;
+  margin-left: -6px;
+  width: 1px;
+}
+
+.language-switcher a:hover {
+  color: var(--ink);
+}
+
+.language-switcher a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--acid);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
 .header-cta {
   align-items: center;
   background: var(--ink);
@@ -352,7 +402,6 @@ main:focus {
   font-size: 14px;
   font-weight: 700;
   gap: 8px;
-  justify-self: end;
   min-height: 44px;
   padding: 0 16px;
   transition: background 180ms ease, transform 180ms ease;
@@ -726,182 +775,6 @@ main:focus {
   text-transform: uppercase;
 }
 
-/* ── Rail (horizontal carousel) ──────────────────────────────── */
-
-.rail {
-  position: relative;
-}
-
-.rail-toolbar {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  justify-content: space-between;
-  margin-bottom: 22px;
-}
-
-.rail-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.rail-chip {
-  align-items: center;
-  border: 1px solid var(--line);
-  display: inline-flex;
-  font-size: 14px;
-  font-weight: 650;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 16px;
-  transition: background 180ms ease, border-color 180ms ease;
-}
-
-.rail-chip span {
-  color: #7a858d;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.rail-chip:hover {
-  border-color: var(--ink);
-}
-
-.rail-chip[aria-current="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.rail-chip[aria-current="true"] span {
-  color: var(--acid);
-}
-
-.rail-hint {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.rail-controls {
-  align-items: center;
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-}
-
-/* Controls need JavaScript; without it the track still scrolls natively. */
-.rail:not([data-ready]) .rail-controls {
-  visibility: hidden;
-}
-
-.rail-counter {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  margin: 0 10px 0 0;
-  white-space: nowrap;
-}
-
-.rail-counter span {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.rail-button {
-  align-items: center;
-  background: transparent;
-  border: 1px solid rgba(10, 17, 24, 0.3);
-  color: var(--ink);
-  cursor: pointer;
-  display: inline-flex;
-  height: 48px;
-  justify-content: center;
-  transition: background 180ms ease, color 180ms ease, opacity 180ms ease;
-  width: 48px;
-}
-
-.rail-button:hover:not([aria-disabled="true"]) {
-  background: var(--ink);
-  color: var(--white);
-}
-
-.rail-button[aria-disabled="true"] {
-  cursor: default;
-  opacity: 0.32;
-}
-
-.rail-button svg {
-  height: 18px;
-  width: 18px;
-}
-
-.rail-track {
-  display: flex;
-  gap: clamp(16px, 2vw, 24px);
-  margin-inline: calc(var(--gutter) * -1);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  padding: 6px var(--gutter) 10px;
-  position: relative;
-  scroll-padding-inline: var(--gutter);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.rail-track::-webkit-scrollbar {
-  display: none;
-}
-
-.rail-track:focus-visible {
-  outline-offset: -3px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rail-track {
-    scroll-behavior: smooth;
-  }
-}
-
-.rail-track > * {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-}
-
-.rail[data-variant="feature"] .rail-track > * {
-  scroll-snap-stop: always;
-  width: min(1180px, 86%);
-}
-
-.rail[data-variant="compact"] .rail-track > * {
-  width: clamp(300px, 31%, 400px);
-}
-
-.rail-progress {
-  background: var(--line);
-  height: 2px;
-  margin-top: 18px;
-  overflow: hidden;
-}
-
-.rail-progress span {
-  background: var(--ink);
-  display: block;
-  height: 100%;
-  transform: scaleX(0.34);
-  transform-origin: left;
-  transition: transform 120ms linear;
-}
-
 /* ── Product slide ───────────────────────────────────────────── */
 
 .work-section {
@@ -942,6 +815,14 @@ main:focus {
 
 .slide-ink {
   background: #0d151d;
+}
+
+.slide-amber {
+  background: #120f0a;
+}
+
+.slide-clay {
+  background: #15100e;
 }
 
 .slide-copy {
@@ -1047,6 +928,22 @@ main:focus {
 
 .slide-green .slide-visual::before {
   background: var(--green);
+}
+
+.slide-amber .slide-visual::before {
+  background: #f5a524;
+}
+
+.slide-clay .slide-visual::before {
+  background: #d07a52;
+}
+
+/* Shown instead of a source link when a repository is private. */
+.source-note {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
 }
 
 /* ── Browser frame ───────────────────────────────────────────── */
@@ -2090,7 +1987,97 @@ main:focus {
   font-size: clamp(2.2rem, 4vw, 3.8rem);
 }
 
+/* ── Case study: stack and gallery ───────────────────────────── */
+
+.case-stack {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.case-stack div {
+  display: grid;
+  gap: 8px 24px;
+  grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr);
+}
+
+.case-stack dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding-top: 6px;
+  text-transform: uppercase;
+}
+
+.case-stack dd {
+  margin: 0;
+}
+
+.case-gallery {
+  border-top: 1px solid var(--line);
+  padding: clamp(28px, 3vw, 40px) 0;
+}
+
+.case-gallery h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
+}
+
+.case-gallery-grid {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.case-gallery figure {
+  margin: 0;
+}
+
+.case-shot {
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  display: block;
+  overflow: hidden;
+}
+
+.case-shot img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  width: 100%;
+}
+
+.case-gallery figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
 /* ── Not found ───────────────────────────────────────────────── */
+
+.site-header-minimal {
+  grid-template-columns: 1fr;
+}
+
+.not-found-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.not-found-pair .not-found h1 {
+  font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+}
+
+.not-found-pair .not-found + .not-found {
+  border-left: 1px solid var(--line);
+}
 
 .not-found {
   align-content: center;
@@ -2243,6 +2230,21 @@ main:focus {
     grid-template-columns: 1fr;
   }
 
+  .case-gallery-grid,
+  .case-stack div,
+  .not-found-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .not-found-pair .not-found + .not-found {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .not-found-pair .not-found {
+    min-height: 0;
+  }
+
   .case-next {
     text-align: left;
   }
@@ -2258,7 +2260,23 @@ main:focus {
   }
 
   .header-cta {
+    min-width: 44px;
+    justify-content: center;
     padding: 0 12px;
+  }
+
+  /* Icon-only email button; the label stays for screen readers. */
+  .header-cta-label {
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .header-end {
+    gap: 6px;
   }
 
   .hero-statement {
@@ -2274,22 +2292,6 @@ main:focus {
     flex-direction: column;
     gap: 8px;
     padding: 18px 12px;
-  }
-
-  .rail-chip {
-    padding: 0 12px;
-  }
-
-  .rail-chip span {
-    display: none;
-  }
-
-  .rail-counter {
-    display: none;
-  }
-
-  .rail[data-variant="compact"] .rail-track > * {
-    width: 86%;
   }
 
   .slide {

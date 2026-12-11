@@ -10,6 +10,9 @@
     "preview": "next build && npx wrangler@4 dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
+    "test": "node --test cloudflare/*.test.js",
+    "check": "yarn typecheck && yarn test",
+    "deploy:dev": "next build && npx wrangler@4 deploy --env dev",
     "deploy": "next build && npx wrangler@4 deploy"
   },
   "dependencies": {

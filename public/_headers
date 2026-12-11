@@ -1,7 +1,13 @@
-/opengraph-image
+/en/opengraph-image
   Content-Type: image/png
 
-/projects/*/opengraph-image
+/tr/opengraph-image
+  Content-Type: image/png
+
+/en/projects/*/opengraph-image
+  Content-Type: image/png
+
+/tr/projects/*/opengraph-image
   Content-Type: image/png
 
 /_next/static/*
