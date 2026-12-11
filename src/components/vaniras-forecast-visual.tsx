@@ -3,6 +3,7 @@
  * dates and a 0–100 scorecard. Values are made up for the illustration and
  * do not describe a real stock.
  */
+import type { Dictionary } from "@/i18n/dictionary";
 
 const START_Y = 110;
 /** Vertical scale of the chart: one SVG unit equals half a percent. */
@@ -15,14 +16,8 @@ const horizons = [
   { label: "12M", p10: 166, p50: 92, p90: 42 },
 ] as const;
 
-const scores = [
-  { label: "Overall", value: 72 },
-  { label: "Value", value: 58 },
-  { label: "Quality", value: 81 },
-  { label: "Growth", value: 66 },
-  { label: "Safety", value: 74 },
-  { label: "Momentum", value: 63 },
-] as const;
+/** Same order as `scores` in the dictionary's vanirasVisual labels. */
+const scoreValues = [72, 58, 81, 66, 74, 63] as const;
 
 const BAR_WIDTH = 22;
 
@@ -35,22 +30,26 @@ function percentFromStart(y: number) {
   return `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value)}%`;
 }
 
-export function VanirasForecastVisual({ decorative = false }: { decorative?: boolean }) {
+interface VanirasForecastVisualProps {
+  labels: Dictionary["vanirasVisual"];
+  decorative?: boolean;
+}
+
+export function VanirasForecastVisual({ labels, decorative = false }: VanirasForecastVisualProps) {
   const last = horizons[horizons.length - 1]!;
   const labelX = columnX(horizons.length - 1) + BAR_WIDTH / 2 + 8;
   const a11y = decorative
     ? ({ "aria-hidden": true } as const)
     : ({
         role: "img",
-        "aria-label":
-          "Illustrative Vaniras forecast: lower, median and upper price estimates at 3, 6, 9 and 12 months, next to a 0 to 100 scorecard.",
+        "aria-label": labels.label,
       } as const);
 
   return (
     <span className="fv" {...a11y}>
       <span className="fv-head">
         <span className="fv-ticker">
-          <b>SAMPLE</b> Illustrative stock
+          <b>SAMPLE</b> {labels.ticker}
         </span>
         <span className="fv-tabs">
           {horizons.map((horizon) => (
@@ -76,7 +75,7 @@ export function VanirasForecastVisual({ decorative = false }: { decorative?: boo
             ))}
             <line className="fv-start" x1="0" x2="320" y1={START_Y} y2={START_Y} />
             <text className="fv-note" x="4" y={START_Y - 6}>
-              Start
+              {labels.start}
             </text>
 
             {horizons.map((horizon, index) => {
@@ -111,29 +110,29 @@ export function VanirasForecastVisual({ decorative = false }: { decorative?: boo
           </svg>
           <span className="fv-legend">
             <span>
-              <i className="fv-swatch-range" /> Lower to upper (P10–P90)
+              <i className="fv-swatch-range" /> {labels.range}
             </span>
             <span>
-              <i className="fv-swatch-median" /> Median (P50)
+              <i className="fv-swatch-median" /> {labels.median}
             </span>
           </span>
         </span>
 
         <span className="fv-scores">
-          <span className="fv-scores-title">Scorecard</span>
-          {scores.map((score) => (
-            <span key={score.label} className="fv-score">
-              <span>{score.label}</span>
+          <span className="fv-scores-title">{labels.scorecard}</span>
+          {scoreValues.map((value, index) => (
+            <span key={labels.scores[index]} className="fv-score">
+              <span>{labels.scores[index]}</span>
               <span className="fv-bar">
-                <i style={{ width: `${score.value}%` }} />
+                <i style={{ width: `${value}%` }} />
               </span>
-              <b>{score.value}</b>
+              <b>{value}</b>
             </span>
           ))}
         </span>
       </span>
 
-      <span className="fv-foot">Illustrative example · Model estimates, not financial advice</span>
+      <span className="fv-foot">{labels.foot}</span>
     </span>
   );
 }

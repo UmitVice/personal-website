@@ -1,22 +1,32 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/content/projects";
+import { caseStudySlugs, getCaseStudy } from "@/content/projects";
+import { localePath, locales } from "@/i18n/config";
 import { SITE_UPDATED, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+/** Every page in every locale, each listing its language alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: absoluteUrl("/"),
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...caseStudies.map((product) => ({
-      url: absoluteUrl(`/projects/${product.slug}`),
-      lastModified: product.caseStudy.updatedAt,
-      changeFrequency: "monthly" as const,
+  const pages = [
+    { path: "/", lastModified: SITE_UPDATED, priority: 1 },
+    ...caseStudySlugs.map((slug) => ({
+      path: `/projects/${slug}`,
+      lastModified: getCaseStudy("en", slug)?.caseStudy.updatedAt ?? SITE_UPDATED,
       priority: 0.8,
     })),
   ];
+
+  return pages.flatMap(({ path, lastModified, priority }) => {
+    const languages = {
+      ...Object.fromEntries(locales.map((locale) => [locale, absoluteUrl(localePath(locale, path))])),
+      "x-default": absoluteUrl(path),
+    };
+    return locales.map((locale) => ({
+      url: absoluteUrl(localePath(locale, path)),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: { languages },
+    }));
+  });
 }

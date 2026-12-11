@@ -1,20 +1,26 @@
 import type { CompanyProject } from "@/content/projects";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { format } from "@/i18n/format";
 import { ExternalLink } from "./external-link";
 
 interface CompanyCardProps {
+  locale: Locale;
   project: CompanyProject;
   index: number;
   total: number;
 }
 
-export function CompanyCard({ project, index, total }: CompanyCardProps) {
+export function CompanyCard({ locale, project, index, total }: CompanyCardProps) {
+  const t = getDictionary(locale).slide;
+
   return (
     <article
       id={project.id}
       className="card"
       role="group"
       aria-roledescription="slide"
-      aria-label={`${index + 1} of ${total}: ${project.company}, ${project.name}`}
+      aria-label={format(t.position, { index: index + 1, count: total, name: `${project.company}, ${project.name}` })}
     >
       <p className="card-meta">
         <span>{project.company}</span>
@@ -29,17 +35,17 @@ export function CompanyCard({ project, index, total }: CompanyCardProps) {
         ))}
       </ul>
 
-      <ul className="chips" aria-label={`${project.name} technologies`}>
+      <ul className="chips" aria-label={format(t.technologies, { name: project.name })}>
         {project.tags.map((tag) => (
           <li key={tag}>{tag}</li>
         ))}
       </ul>
 
       {project.links.length > 0 && (
-        <ul className="card-links" aria-label={`${project.name} references`}>
+        <ul className="card-links" aria-label={format(t.references, { name: project.name })}>
           {project.links.map((link) => (
             <li key={link.href}>
-              <ExternalLink className="card-link" href={link.href} context={project.company}>
+              <ExternalLink className="card-link" href={link.href} locale={locale} context={project.company}>
                 {link.label}
               </ExternalLink>
             </li>

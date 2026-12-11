@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -15,28 +17,41 @@ import { CompanyCard } from "@/components/company-card";
 import { ExternalLink } from "@/components/external-link";
 import { JsonLd } from "@/components/json-ld";
 import { ProductSlide } from "@/components/product-slide";
-import { Rail } from "@/components/rail";
-import {
-  earlierRoles,
-  education,
-  formatMonth,
-  hero,
-  languages,
-  principles,
-  proofPoints,
-  roles,
-  skillGroups,
-} from "@/content/profile";
-import { companyProjects, products } from "@/content/projects";
-import { SITE_DESCRIPTION, homeJsonLd, pageMetadata } from "@/lib/seo";
+import { Rail } from "@/components/rail/rail";
+import { formatMonth, getProfile } from "@/content/profile";
+import { getCompanyProjects, getProducts } from "@/content/projects";
+import { type Locale, isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { railLabels } from "@/i18n/rail-labels";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { MAILTO, PERSON, SOCIAL_LINKS } from "@/lib/site";
 
-export const metadata = pageMetadata({ path: "/", description: SITE_DESCRIPTION, type: "profile" });
+interface HomePageProps {
+  params: Promise<{ locale: string }>;
+}
 
-export default function HomePage() {
+async function resolveLocale(params: HomePageProps["params"]): Promise<Locale> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return locale;
+}
+
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const locale = await resolveLocale(params);
+  return pageMetadata({ locale, path: "/", description: getDictionary(locale).meta.description, type: "profile" });
+}
+
+export default async function HomePage({ params }: HomePageProps) {
+  const locale = await resolveLocale(params);
+  const t = getDictionary(locale).home;
+  const profile = getProfile(locale);
+  const { hero, proofPoints, principles, skillGroups, roles, earlierRoles, education, languages } = profile;
+  const products = getProducts(locale);
+  const companyProjects = getCompanyProjects(locale);
+
   return (
     <>
-      <JsonLd data={homeJsonLd()} />
+      <JsonLd data={homeJsonLd(locale, profile)} />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-grid" aria-hidden="true" />
 
@@ -61,15 +76,15 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">
-              See selected work <ArrowDownRight aria-hidden="true" />
+              {t.seeWork} <ArrowDownRight aria-hidden="true" />
             </a>
             <a className="button button-ghost" href={MAILTO}>
-              Email me <ArrowUpRight aria-hidden="true" />
+              {t.emailMe} <ArrowUpRight aria-hidden="true" />
             </a>
-            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.github} me>
+            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.github} locale={locale} me>
               GitHub
             </ExternalLink>
-            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.linkedin} me>
+            <ExternalLink className="hero-profile" href={SOCIAL_LINKS.linkedin} locale={locale} me>
               LinkedIn
             </ExternalLink>
           </div>
@@ -100,8 +115,8 @@ export default function HomePage() {
         </div>
 
         <div className="hero-previously">
-          <span>Previously</span>
-          <ul aria-label="Previous employers">
+          <span>{t.previously}</span>
+          <ul aria-label={t.previousEmployers}>
             {hero.previously.map((company) => (
               <li key={company}>{company}</li>
             ))}
@@ -109,7 +124,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="Career highlights">
+      <section className="proof-strip" aria-label={t.careerHighlights}>
         {proofPoints.map((point) => (
           <div className="proof" key={point.label}>
             <strong>{point.value}</strong>
@@ -125,24 +140,27 @@ export default function HomePage() {
         <div className="section-heading">
           <div>
             <p className="section-label">
-              <Sparkles aria-hidden="true" /> Independent products
+              <Sparkles aria-hidden="true" /> {t.work.label}
             </p>
-            <h2 id="work-title">Products I built end to end.</h2>
+            <h2 id="work-title">{t.work.title}</h2>
           </div>
-          <p>
-            Two AI products and a marketplace, each owned from architecture to deployment. Swipe, use the arrows or
-            jump straight to a product.
-          </p>
+          <p>{t.work.body}</p>
         </div>
         <Rail
-          label="Independent products"
-          noun="product"
+          label={t.work.label}
+          labels={railLabels(locale, t.work)}
           variant="feature"
           showChips
           items={products.map((product) => ({ id: product.slug, label: product.name }))}
         >
           {products.map((product, index) => (
-            <ProductSlide key={product.slug} product={product} index={index} total={products.length} />
+            <ProductSlide
+              key={product.slug}
+              locale={locale}
+              product={product}
+              index={index}
+              total={products.length}
+            />
           ))}
         </Rail>
       </section>
@@ -151,23 +169,26 @@ export default function HomePage() {
         <div className="section-heading">
           <div>
             <p className="section-label">
-              <BriefcaseBusiness aria-hidden="true" /> Company projects
+              <BriefcaseBusiness aria-hidden="true" /> {t.company.label}
             </p>
-            <h2 id="company-title">Shipped inside product teams.</h2>
+            <h2 id="company-title">{t.company.title}</h2>
           </div>
-          <p>
-            AI features, real-time systems, enterprise platforms and trading products, built with teams at Bolt
-            Insight, Marti, Vodafone, Talent500 and Optimus Software.
-          </p>
+          <p>{t.company.body}</p>
         </div>
         <Rail
-          label="Company projects"
-          noun="project"
+          label={t.company.label}
+          labels={railLabels(locale, t.company)}
           variant="compact"
           items={companyProjects.map((project) => ({ id: project.id, label: project.name }))}
         >
           {companyProjects.map((project, index) => (
-            <CompanyCard key={project.id} project={project} index={index} total={companyProjects.length} />
+            <CompanyCard
+              key={project.id}
+              locale={locale}
+              project={project}
+              index={index}
+              total={companyProjects.length}
+            />
           ))}
         </Rail>
       </section>
@@ -175,16 +196,13 @@ export default function HomePage() {
       <section className="section experience-section" id="experience" aria-labelledby="experience-title">
         <div className="experience-intro">
           <p className="section-label">
-            <Globe2 aria-hidden="true" /> Experience
+            <Globe2 aria-hidden="true" /> {t.experience.label}
           </p>
-          <h2 id="experience-title">Built across teams, sectors and borders.</h2>
-          <p>
-            Remote work with teams in the U.S. and the U.K., and hands-on technical leadership in Istanbul across AI,
-            mobility, telecom, HR tech and trading.
-          </p>
+          <h2 id="experience-title">{t.experience.title}</h2>
+          <p>{t.experience.body}</p>
           <dl className="experience-facts">
             <div>
-              <dt>Education</dt>
+              <dt>{t.experience.education}</dt>
               <dd>
                 {education.degree}, {education.school} ({education.period})
               </dd>
@@ -203,12 +221,12 @@ export default function HomePage() {
             <li className="role" key={role.company}>
               <div className="role-meta">
                 <p className="role-period">
-                  <time dateTime={role.start}>{formatMonth(role.start)}</time> –{" "}
-                  <time dateTime={role.end}>{formatMonth(role.end)}</time>
+                  <time dateTime={role.start}>{formatMonth(role.start, locale)}</time> –{" "}
+                  <time dateTime={role.end}>{formatMonth(role.end, locale)}</time>
                 </p>
                 <p className="role-location">{role.location}</p>
                 <a className="role-link" href={`#${role.projectId}`}>
-                  Projects <ArrowRight aria-hidden="true" />
+                  {t.experience.projects} <ArrowRight aria-hidden="true" />
                   <span className="sr-only">: {role.company}</span>
                 </a>
               </div>
@@ -224,7 +242,7 @@ export default function HomePage() {
               <p className="role-period">2017 – 2021</p>
             </div>
             <div className="role-body">
-              <p className="role-company">Earlier</p>
+              <p className="role-company">{t.experience.earlier}</p>
               <ul>
                 {earlierRoles.map((role) => (
                   <li key={role.company}>
@@ -241,9 +259,9 @@ export default function HomePage() {
         <div className="section-heading">
           <div>
             <p className="section-label">
-              <Code2 aria-hidden="true" /> Capabilities
+              <Code2 aria-hidden="true" /> {t.capabilities.label}
             </p>
-            <h2 id="capabilities-title">Hands-on enough to go deep. Experienced enough to see the whole system.</h2>
+            <h2 id="capabilities-title">{t.capabilities.title}</h2>
           </div>
         </div>
 
@@ -275,21 +293,18 @@ export default function HomePage() {
 
       <section className="contact-section" id="contact" aria-labelledby="contact-title">
         <p className="section-label">
-          <Mail aria-hidden="true" /> Contact
+          <Mail aria-hidden="true" /> {t.contact.label}
         </p>
-        <h2 id="contact-title">Hiring a Senior AI or Full Stack Engineer?</h2>
-        <p>
-          I am looking for senior roles where applied AI meets end-to-end product delivery. Email is the fastest way to
-          reach me.
-        </p>
+        <h2 id="contact-title">{t.contact.title}</h2>
+        <p>{t.contact.body}</p>
         <div className="contact-actions">
           <a className="button button-dark" href={MAILTO}>
             {PERSON.email} <ArrowUpRight aria-hidden="true" />
           </a>
-          <ExternalLink className="button button-outline" href={SOCIAL_LINKS.linkedin} me>
+          <ExternalLink className="button button-outline" href={SOCIAL_LINKS.linkedin} locale={locale} me>
             LinkedIn
           </ExternalLink>
-          <ExternalLink className="button button-outline" href={SOCIAL_LINKS.github} me>
+          <ExternalLink className="button button-outline" href={SOCIAL_LINKS.github} locale={locale} me>
             GitHub
           </ExternalLink>
         </div>

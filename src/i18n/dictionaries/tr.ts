@@ -1,0 +1,105 @@
+import type { Dictionary } from "./en";
+
+/** Interface copy for Turkish pages. Mirrors en.ts key for key. */
+export const tr: Dictionary = {
+  meta: {
+    description:
+      "Umithan Vice; Python ve TypeScript ile LLM, RAG ve makine öğrenmesi ürünlerini uçtan uca geliştiren, 8+ yıllık deneyime sahip Senior AI & Full Stack Engineer.",
+    ogHomeSubtitle: "Yapay zekâ ürünlerini ve onları taşıyan tüm yazılımı geliştiriyorum.",
+    ogHomeFooter: "umitvice.com  ·  LLM'ler, RAG ve kendi ML modellerim",
+    ogCaseEyebrow: "Vaka çalışması · {name}",
+  },
+  layout: {
+    skipLink: "İçeriğe geç",
+    homeLabel: "{name}, ana sayfa",
+    wordmarkRole: "Senior AI & Full Stack",
+    primaryNav: "Ana menü",
+    nav: { work: "Projeler", experience: "Deneyim", capabilities: "Yetkinlikler", contact: "İletişim" },
+    emailCta: "E-posta gönder",
+    language: "Dil",
+    switchTo: "Bu sayfayı İngilizce okuyun",
+    footerNav: "İletişim ve profiller",
+    location: "İstanbul, Türkiye",
+    newTab: "(yeni sekmede açılır)",
+  },
+  home: {
+    seeWork: "Projelere göz at",
+    emailMe: "E-posta gönder",
+    previously: "Önceki şirketler",
+    previousEmployers: "Daha önce çalıştığım şirketler",
+    careerHighlights: "Kariyerden öne çıkanlar",
+    work: {
+      label: "Bağımsız ürünler",
+      title: "Uçtan uca geliştirdiğim ürünler.",
+      body: "Yapay zekâ ürünleri, AI agent'lara hazır bir e-ticaret platformu ve bir emlak pazaryeri; hepsinin mimarisinden yayına alınmasına kadar her aşamasını üstlendim. Kaydırın, sürükleyin, okları kullanın ya da doğrudan bir ürüne geçin.",
+      noun: "ürün",
+      nounPlural: "ürünler",
+    },
+    company: {
+      label: "Şirket projeleri",
+      title: "Ürün ekipleriyle hayata geçirdiklerim.",
+      body: "Bolt Insight, Marti, Vodafone, Talent500 ve Optimus Software'deki ekiplerle geliştirdiğim yapay zekâ özellikleri, gerçek zamanlı sistemler, kurumsal platformlar ve trading ürünleri.",
+      noun: "proje",
+      nounPlural: "projeler",
+    },
+    experience: {
+      label: "Deneyim",
+      title: "Farklı ekiplerde, sektörlerde ve ülkelerde.",
+      body: "ABD ve Birleşik Krallık'taki ekiplerle uzaktan çalıştım; İstanbul'da yapay zekâ, mobilite, telekom, İK teknolojileri ve trading alanlarında kodun içinde kalarak teknik liderlik yaptım.",
+      education: "Eğitim",
+      projects: "Projeler",
+      earlier: "Daha önce",
+    },
+    capabilities: {
+      label: "Yetkinlikler",
+      title: "Derine inecek kadar uygulamanın içinde, bütün sistemi görecek kadar deneyimli.",
+    },
+    contact: {
+      label: "İletişim",
+      title: "Senior AI veya Full Stack Engineer mı arıyorsunuz?",
+      body: "Uygulamalı yapay zekâ ile uçtan uca ürün geliştirmenin buluştuğu kıdemli rollere açığım. Bana en hızlı e-postayla ulaşabilirsiniz.",
+    },
+  },
+  slide: {
+    readCaseStudy: "Vaka çalışmasını oku",
+    position: "{index} / {count}: {name}",
+    focusAreas: "{name} odak alanları",
+    technologies: "{name} teknolojileri",
+    references: "{name} bağlantıları",
+  },
+  rail: {
+    jumpTo: "Bir {noun} seçin",
+    previous: "Önceki {noun}",
+    next: "Sonraki {noun}",
+    goTo: "{index}. {noun}: {label}",
+    pagination: "Gösterilecek {noun}",
+    instructions:
+      "Gezinmek için sol ve sağ ok tuşlarını, önceki ve sonraki düğmelerini ya da noktaları kullanın. Fareyle sürükleyerek de ilerleyebilirsiniz.",
+    announceOne: "{label}, {index}/{count}",
+    announceRange: "Gösterilen {nounPlural}: {first}–{last}/{count}",
+    list: "{label} listesi",
+  },
+  caseStudy: {
+    breadcrumb: "Sayfa konumu",
+    home: "Ana sayfa",
+    work: "Projeler",
+    eyebrow: "Vaka çalışması",
+    tryProduct: "{name} ürününü deneyin",
+    moreWork: "Diğer projeler",
+    allWork: "Tüm projeler",
+    next: "Sonraki vaka çalışması",
+    contactTitle: "Ekibinizde bu sahiplenmeye mi ihtiyacınız var?",
+    contactBody: "Senior AI ve Full Stack Engineer rollerine açığım. Bana en hızlı e-postayla ulaşabilirsiniz.",
+  },
+  vanirasVisual: {
+    label:
+      "Temsili Vaniras tahmini: 3, 6, 9 ve 12 aylık alt, medyan ve üst fiyat tahminleri ile 0–100 arası puan kartı.",
+    ticker: "Temsili hisse",
+    start: "Başlangıç",
+    range: "Alt–üst aralık (P10–P90)",
+    median: "Medyan (P50)",
+    scorecard: "Puan kartı",
+    scores: ["Genel", "Değer", "Kalite", "Büyüme", "Güvenlik", "Momentum"],
+    foot: "Temsili örnek · Model tahminidir, yatırım tavsiyesi değildir",
+  },
+};

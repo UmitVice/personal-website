@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Product } from "@/content/projects";
+import { type Locale, localePath } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { format } from "@/i18n/format";
 import { BrowserFrame } from "./browser-frame";
 import { ExternalLink } from "./external-link";
 import { ProductVisual } from "./product-visual";
 
 interface ProductSlideProps {
+  locale: Locale;
   product: Product;
   index: number;
   total: number;
@@ -15,13 +19,14 @@ function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-export function ProductSlide({ product, index, total }: ProductSlideProps) {
-  const caseStudyHref = product.caseStudy ? `/projects/${product.slug}` : undefined;
+export function ProductSlide({ locale, product, index, total }: ProductSlideProps) {
+  const t = getDictionary(locale).slide;
+  const caseStudyHref = product.caseStudy ? localePath(locale, `/projects/${product.slug}`) : undefined;
   const liveHref = product.links.find((link) => link.kind === "live")?.href;
 
   const frame = (
     <BrowserFrame host={product.host}>
-      <ProductVisual product={product} sizes="(max-width: 900px) 86vw, 620px" decorative />
+      <ProductVisual locale={locale} product={product} sizes="(max-width: 900px) 86vw, 620px" decorative />
     </BrowserFrame>
   );
 
@@ -31,7 +36,7 @@ export function ProductSlide({ product, index, total }: ProductSlideProps) {
       className={`slide slide-${product.tone}`}
       role="group"
       aria-roledescription="slide"
-      aria-label={`${index + 1} of ${total}: ${product.name}`}
+      aria-label={format(t.position, { index: index + 1, count: total, name: product.name })}
     >
       <div className="slide-copy">
         <p className="slide-meta">
@@ -50,7 +55,7 @@ export function ProductSlide({ product, index, total }: ProductSlideProps) {
           ))}
         </ul>
 
-        <ul className="chips chips-dark" aria-label={`${product.name} focus areas`}>
+        <ul className="chips chips-dark" aria-label={format(t.focusAreas, { name: product.name })}>
           {product.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
@@ -59,15 +64,23 @@ export function ProductSlide({ product, index, total }: ProductSlideProps) {
         <div className="slide-actions">
           {caseStudyHref && (
             <Link className="button button-primary" href={caseStudyHref}>
-              Read case study<span className="sr-only">: {product.name}</span>
+              {t.readCaseStudy}
+              <span className="sr-only">: {product.name}</span>
               <ArrowRight aria-hidden="true" />
             </Link>
           )}
           {product.links.map((link) => (
-            <ExternalLink key={link.href} className="text-link" href={link.href} context={product.name}>
+            <ExternalLink
+              key={link.href}
+              className="text-link"
+              href={link.href}
+              locale={locale}
+              context={product.name}
+            >
               {link.label}
             </ExternalLink>
           ))}
+          {product.sourceNote && <span className="source-note">{product.sourceNote}</span>}
         </div>
       </div>
 
