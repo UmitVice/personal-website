@@ -40,7 +40,7 @@ export function unprefixedPagePath(pathname) {
   if (pathname === "/" || pathname === "") return "/";
   if (pathname === "/opengraph-image") return pathname;
   // Slugs are lowercase words and hyphens; files in /projects (images) have an extension.
-  if (/^\/projects\/[a-z0-9-]+(\/opengraph-image)?\/?$/.test(pathname)) return pathname;
+  if (/^\/projects\/[a-z0-9-]+(\/opengraph-image|\/privacy|\/terms)?\/?$/.test(pathname)) return pathname;
   return null;
 }
 

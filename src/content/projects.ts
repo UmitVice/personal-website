@@ -4,6 +4,7 @@
  */
 import type { Locale } from "@/i18n/config";
 import { companyProjects } from "./company-projects";
+import { angelEvent } from "./products/angel-event";
 import { candela } from "./products/candela";
 import { evidencedesk } from "./products/evidencedesk";
 import { lifeWorld } from "./products/life-world";
@@ -14,7 +15,7 @@ import type { CaseStudyProduct, CompanyProject, Product } from "./types";
 export type * from "./types";
 
 /** Rail and case-study order. */
-const catalog = [vaniras, vexterion, candela, evidencedesk, lifeWorld] as const;
+const catalog = [vaniras, vexterion, candela, angelEvent, evidencedesk, lifeWorld] as const;
 
 export function getProducts(locale: Locale): readonly Product[] {
   return catalog.map((product) => product[locale]);

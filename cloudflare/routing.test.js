@@ -46,6 +46,9 @@ describe("unprefixedPagePath", () => {
     assert.equal(unprefixedPagePath("/projects/vaniras"), "/projects/vaniras");
     assert.equal(unprefixedPagePath("/projects/vaniras/opengraph-image"), "/projects/vaniras/opengraph-image");
     assert.equal(unprefixedPagePath("/opengraph-image"), "/opengraph-image");
+    assert.equal(unprefixedPagePath("/projects/angel-event/privacy"), "/projects/angel-event/privacy");
+    assert.equal(unprefixedPagePath("/projects/angel-event/terms"), "/projects/angel-event/terms");
+    assert.equal(unprefixedPagePath("/projects/angel-event/admin"), null);
     assert.equal(unprefixedPagePath("/en"), null);
     assert.equal(unprefixedPagePath("/tr/projects/candela"), null);
     assert.equal(unprefixedPagePath("/_next/static/chunk.js"), null);

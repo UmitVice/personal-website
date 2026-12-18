@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { angelEventLegal, legalDocIds } from "@/content/legal/angel-event";
 import { caseStudySlugs, getCaseStudy } from "@/content/projects";
 import { localePath, locales } from "@/i18n/config";
 import { SITE_UPDATED, absoluteUrl } from "@/lib/site";
@@ -13,6 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/projects/${slug}`,
       lastModified: getCaseStudy("en", slug)?.caseStudy.updatedAt ?? SITE_UPDATED,
       priority: 0.8,
+    })),
+    ...legalDocIds.map((doc) => ({
+      path: `/projects/angel-event/${doc}`,
+      lastModified: angelEventLegal.en[doc].updated,
+      priority: 0.3,
     })),
   ];
 
